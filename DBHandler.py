@@ -85,7 +85,7 @@ def connector_gpkg(x, y, params, date_selected=None):
     for feature in layer.getFeatures():
         geom = feature.geometry()
         if geom and geom.distance(point_geometry) <= 5:
-            feature_date = str(feature[date].toPyDate())
+            feature_date = str(feature[date].toPyDateTime())
             if feature_date not in nearest_features:
                 nearest_features[feature_date] = feature
             else:
